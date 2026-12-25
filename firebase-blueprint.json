@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized admin record controlling access to the separate admin panel",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "MODERATOR"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile with Free Fire UID and contact info",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "avatarId": { "type": "integer" },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "banned": { "type": "boolean" },
+        "matchesPlayed": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalWins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "username", "freeFireUid", "mobileNumber", "avatarId", "language", "banned", "matchesPlayed", "totalKills", "totalWins", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Player wallet ledger summary; credits restricted strictly to authorized admins",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "balance": { "type": "number" },
+        "totalDeposited": { "type": "number" },
+        "totalWon": { "type": "number" },
+        "totalWithdrawn": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "balance", "totalDeposited", "totalWon", "totalWithdrawn", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire tournament listing managed by admins",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "matchType": { "type": "string", "enum": ["BATTLE_ROYALE", "CLASH_SQUAD"] },
+        "entryType": { "type": "string", "enum": ["FREE", "PAID"] },
+        "entryFee": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "perKillPrize": { "type": "number" },
+        "positionPointsNote": { "type": "string" },
+        "totalSlots": { "type": "integer" },
+        "registeredCount": { "type": "integer" },
+        "scheduledAtMillis": { "type": "integer" },
+        "mapName": { "type": "string" },
+        "rules": { "type": "string" },
+        "rulesHi": { "type": "string" },
+        "status": { "type": "string", "enum": ["UPCOMING", "LIVE", "COMPLETED", "CANCELLED"] },
+        "winnerName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "HIDDEN"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleHi", "mode", "matchType", "entryType", "entryFee", "prizePool", "perKillPrize", "positionPointsNote", "totalSlots", "registeredCount", "scheduledAtMillis", "mapName", "rules", "rulesHi", "status", "visibility", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Tournament registration using deterministic ID tournamentId_userId to prevent duplicates",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "squadName": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["FREE", "WALLET", "UPI_PENDING"] },
+        "entryFeePaid": { "type": "number" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "PENDING_VERIFICATION", "CANCELLED", "REFUNDED"] },
+        "kills": { "type": "integer" },
+        "position": { "type": "integer" },
+        "points": { "type": "integer" },
+        "prizeWon": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "userId", "playerName", "freeFireUid", "squadName", "paymentMethod", "entryFeePaid", "status", "kills", "position", "points", "prizeWon", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Private Free Fire custom room credentials visible only to confirmed players and admins",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "note": { "type": "string" },
+        "revealed": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "roomId", "roomPassword", "note", "revealed", "updatedBy", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Pending UPI/QR deposit or payment verification request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEPOSIT", "TOURNAMENT_ENTRY"] },
+        "tournamentId": { "type": "string" },
+        "amount": { "type": "number" },
+        "utrNumber": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "QR", "GATEWAY"] },
+        "upiId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "VERIFIED", "REJECTED", "REFUNDED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerName", "type", "amount", "utrNumber", "paymentMethod", "upiId", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable wallet transaction audit record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEPOSIT", "ENTRY_FEE", "PRIZE_CREDIT", "WITHDRAWAL_REQUEST", "WITHDRAWAL_REFUND", "REFUND"] },
+        "direction": { "type": "string", "enum": ["CREDIT", "DEBIT"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["COMPLETED", "PENDING", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "direction", "amount", "description", "referenceId", "status", "createdAt"]
+    },
+    "Withdrawal": {
+      "title": "Withdrawal",
+      "description": "Player withdrawal request awaiting admin review",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "upiId": { "type": "string" },
+        "accountName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "utrNumber": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerName", "amount", "upiId", "accountName", "status", "utrNumber", "adminNote", "createdAt", "updatedAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Official published Free Fire match result",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "kills": { "type": "integer" },
+        "position": { "type": "integer" },
+        "killPoints": { "type": "integer" },
+        "positionPoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "prizeWon": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "userId", "playerName", "freeFireUid", "kills", "position", "killPoints", "positionPoints", "totalPoints", "prizeWon", "visibility", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Global player ranking derived from verified published results",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "avatarId": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "totalWins": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "totalEarnings": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerName", "freeFireUid", "avatarId", "matchesPlayed", "totalKills", "totalWins", "totalPoints", "totalEarnings", "visibility", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Broadcast announcement published by admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "message": { "type": "string" },
+        "messageHi": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATCH", "WALLET", "ANNOUNCEMENT", "RESULT"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleHi", "message", "messageHi", "category", "visibility", "createdBy", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Player complaint or help ticket",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "category": { "type": "string", "enum": ["PAYMENT", "MATCH_ISSUE", "WITHDRAWAL", "ACCOUNT", "REPORT_HACKER"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "playerName", "category", "subject", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Admin-managed UPI payment settings and platform rules",
+      "type": "object",
+      "properties": {
+        "upiVpa": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "minDeposit": { "type": "number" },
+        "minWithdrawal": { "type": "number" },
+        "supportEmail": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["upiVpa", "merchantName", "minDeposit", "minWithdrawal", "supportEmail", "visibility", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": "Admin", "description": "Authorized admin accounts" },
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private player profiles" },
+    "/wallets/{userId}": { "schema": "Wallet", "description": "Player wallets protected against client-side credits" },
+    "/tournaments/{tournamentId}": { "schema": "Tournament", "description": "Free Fire tournaments catalog" },
+    "/registrations/{registrationId}": { "schema": "Registration", "description": "Player registrations keyed by tournamentId_userId" },
+    "/match_rooms/{tournamentId}": { "schema": "MatchRoom", "description": "Private Room ID & Password gated to confirmed players" },
+    "/payments/{paymentId}": { "schema": "Payment", "description": "Pending and verified UPI/QR payments" },
+    "/wallet_transactions/{txId}": { "schema": "WalletTransaction", "description": "Audit log of wallet credits and debits" },
+    "/withdrawals/{withdrawalId}": { "schema": "Withdrawal", "description": "Withdrawal requests queue" },
+    "/results/{resultId}": { "schema": "MatchResult", "description": "Published match results" },
+    "/leaderboards/{userId}": { "schema": "LeaderboardEntry", "description": "Global verified leaderboard" },
+    "/notifications/{notificationId}": { "schema": "AppNotification", "description": "System announcements" },
+    "/support_tickets/{ticketId}": { "schema": "SupportTicket", "description": "Help and complaint tickets" },
+    "/app_config/{configId}": { "schema": "AppConfig", "description": "Platform payment and support settings" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ALPHA ARENA",
+  "description": "Free Fire esports tournament platform with live match rooms, leaderboards, wallet tracking, bilingual Hindi and English UI, and role-gated admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
